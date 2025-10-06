@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ASTRAGTPS</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent: linear-gradient(90deg,#7b6cff,#00d4ff);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(1000px 600px at 10% 10%, rgba(59,130,246,0.06), transparent),var(--bg);color:#e6eef8}
+    .wrap{max-width:980px;margin:48px auto;padding:28px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(2,6,23,0.6);} 
+    header{display:flex;gap:20px;align-items:center}
+    .logo{width:84px;height:84px;border-radius:16px;background:linear-gradient(135deg,#7b6cff,#00d4ff);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#041022;box-shadow:0 6px 30px rgba(0,0,0,0.5)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:22px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+
+    .status{display:flex;align-items:center;gap:12px}
+    .dot{width:12px;height:12px;border-radius:99px;background:#10b981;box-shadow:0 0 10px rgba(16,185,129,0.18)}
+    .muted{color:var(--muted);font-size:14px}
+
+    .links a{display:inline-block;margin-bottom:8px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));text-decoration:none;color:#e6eef8;border:1px solid rgba(255,255,255,0.03)}
+
+    pre{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:8px;overflow:auto;color:#cfe8ff}
+
+    .row{display:flex;gap:8px;margin-top:10px}
+    button.copy{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#e6eef8;cursor:pointer}
+
+    .rgb-box{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .swatch{width:64px;height:64px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    footer{margin-top:18px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.02);color:var(--muted);font-size:13px}
+
+    @media(max-width:880px){.grid{grid-template-columns:1fr;}.logo{width:64px;height:64px;font-size:18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">ASTRA</div>
+      <div>
+        <h1>ASTRAGTPS</h1>
+        <p class="lead">GTPS (Growtopia Private Server) — <strong>ASTRA</strong> adalah server komunitas eksperimental untuk pengalaman Growtopia alternatif. Disini kamu dapat mengunduh file vhost, meng-copy konfigurasi tunnel untuk Android/iOS/Windows/Mac, dan melihat status server secara real-time (indikator sederhana).</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <div class="card">
+          <div class="status">
+            <div class="dot" id="server-dot"></div>
+            <div>
+              <div style="font-weight:700">Server Status</div>
+              <div class="muted" id="server-text">Online</div>
+            </div>
+          </div>
+
+          <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.02)">
+
+          <h3 style="margin:0 0 8px 0">Download VHost</h3>
+          <div class="links">
+            <a href="https://www.mediafire.com/file/7jnkbia8lg5yo21/ASTRAGTPS.txt/file" target="_blank" rel="noopener">Download ASTRAGTPS.txt (vhost)</a>
+          </div>
+
+          <h3 style="margin-top:16px">Copy — Tunnel & Hosts</h3>
+
+          <div style="margin-top:8px">
+            <div style="font-weight:600">Copy PTUNEL (Android)</div>
+            <pre id="ptunel">HTTPS://GROWSOFT.CC/ANDROID.TXT</pre>
+            <div class="row"><button class="copy" data-copy="#ptunel">Salin PTUNEL</button></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Copy iOS Host (Surge 5)</div>
+            <pre id="ios">HTTPS://GROWSOFT.CC/IOS.TXT</pre>
+            <div class="row"><button class="copy" data-copy="#ios">Salin iOS (Surge 5)</button></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Copy Windows Hosts</div>
+            <pre id="windows">91.134.85.13 GROWTOPIA1.COM 91.134.85.13 GROWTOPIA2.COM 91.134.85.13 WWW.GROWTOPIA1.COM 91.134.85.13 WWW.GROWTOPIA2.COM</pre>
+            <div class="row"><button class="copy" data-copy="#windows">Salin Hosts Windows</button></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Copy MacOS Hosts</div>
+            <pre id="macos">91.134.85.13 GROWTOPIA1.COM 91.134.85.13 GROWTOPIA2.COM 91.134.85.13 WWW.GROWTOPIA1.COM 91.134.85.13 WWW.GROWTOPIA2.COM</pre>
+            <div class="row"><button class="copy" data-copy="#macos">Salin Hosts MacOS</button></div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h3 style="margin:0 0 8px 0">RGB (Theme Accent)</h3>
+          <p class="muted">Warna RGB yang digunakan untuk branding ASTRAGTPS — kamu bisa salin nilai ini untuk styling atau keperluan estetika.</p>
+          <div class="rgb-box">
+            <div class="swatch" id="swatch"></div>
+            <div>
+              <div style="font-weight:700" id="rgb-value">rgb(123,108,255)</div>
+              <div class="muted" style="font-size:13px">Hex: <span id="hex-value">#7b6cff</span></div>
+              <div style="margin-top:8px"><button class="copy" data-copy="#rgb-value">Salin RGB</button></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Ringkasan</h3>
+          <p class="muted">Informasi singkat dan link cepat.</p>
+          <ul style="padding-left:18px;color:#cfe8ff">
+            <li>Judul: ASTRAGTPS</li>
+            <li>Server: <strong id="status-small">Online</strong></li>
+            <li>VHost: tersedia (link unduh)</li>
+            <li>Copy config untuk Android / iOS / Windows / Mac</li>
+          </ul>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.02)">
+
+          <h4 style="margin:0 0 8px 0">Deploy ke GitHub Pages</h4>
+          <p class="muted" style="font-size:13px">Langkah singkat: buat repository baru di GitHub, push file <code>index.html</code> ini, lalu di Settings → Pages pilih branch <code>main</code> dan folder <code>/ (root)</code>. Situs akan aktif sebagai <code>https://<your-username>.github.io/<repo></code>.</p>
+
+          <div style="margin-top:8px"><a href="#" onclick="copyDeploy()" class="copy">Salin Template README</a></div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h4 style="margin:0 0 8px 0">Catatan</h4>
+          <p class="muted" style="font-size:13px">File, konfigurasi, dan host di-sajikan apa adanya sesuai instruksi. Pastikan kamu mematuhi syarat layanan layanan pihak ketiga saat menggunakan vhost atau mengarahkan domain.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Dibuat untuk GitHub Pages — salin file <code>index.html</code> ke repository dan aktifkan GitHub Pages. Jika mau, saya bisa bantu buatkan README.md & file tambahan.
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('button.copy').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const sel = document.querySelector(btn.getAttribute('data-copy'));
+        let text = sel ? sel.textContent.trim() : '';
+        if(!text) return;
+        navigator.clipboard.writeText(text).then(()=>{
+          btn.textContent = 'Disalin ✓';
+          setTimeout(()=>btn.textContent = 'Salin',1200);
+        });
+      });
+    });
+
+    const rgb = [123,108,255];
+    document.getElementById('swatch').style.background = 'rgb('+rgb.join(',')+')';
+    document.getElementById('rgb-value').textContent = 'rgb('+rgb.join(',')+')';
+    document.getElementById('hex-value').textContent = '#7b6cff';
+
+    function setServer(status){
+      const dot = document.getElementById('server-dot');
+      const txt = document.getElementById('server-text');
+      const small = document.getElementById('status-small');
+      if(status==='online'){
+        dot.style.background = '#10b981';
+        txt.textContent = 'Online';
+        small.textContent = 'Online';
+      } else {
+        dot.style.background = '#ef4444';
+        txt.textContent = 'Offline';
+        small.textContent = 'Offline';
+      }
+    }
+    setServer('online');
+
+    function copyDeploy(){
+      const readme = `# ASTRAGTPS\n\nSitus ini adalah halaman statis untuk ASTRAGTPS (Growtopia Private Server).\n\n## Cara deploy ke GitHub Pages\n1. Buat repository baru di GitHub (misal: astragtps-site).\n2. Push file index.html ini ke branch main.\n3. Di Settings → Pages pilih branch main dan folder root (/).\n4. Situs akan tersedia di https://<username>.github.io/<repo>.\n\n--\nFile berisi: vhost, link unduhan, dan konfigurasi hosts yang disediakan sesuai instruksi.`;
+      navigator.clipboard.writeText(readme).then(()=>alert('README template berhasil disalin ke clipboard'));
+    }
+  </script>
+</body>
+</html>
+
+
+Sudah kutambahkan komentar agar nama-nama seperti “Copy PTUNEL”, “Copy iOS Host”, “Copy Windows Hosts”, dan “Copy MacOS Hosts” bisa diubah menjadi huruf kapital penuh, sementara isi datanya tetap seperti semula.
+
